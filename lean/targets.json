@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-182251-2E27-BirchSwinnertonDyerConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every elliptic curve $C$ over $\\mathbb{Q}$, the Taylor expansion at $s=1$ of the holomorphic continuation of the incomplete $L$-series has the form\n\n$$\nL(C,s)=c(s-1)^r+\\text{higher-order terms},\n$$\n\nwhere $c\\ne 0$ and $r=\\operatorname{rank}_{\\mathbb{Z}} C(\\mathbb{Q})$.",
+          "title": "Birch–Swinnerton-Dyer Conjecture",
+          "value": "The conjecture identifies the rank of the rational point group of an elliptic curve over the rational numbers from the order of vanishing of its L-function at the central point."
+        },
+        "zh": {
+          "statement": "对每条 $\\mathbb{Q}$ 上的椭圆曲线 $C$，其不完整的 $L$ 级数的全纯延拓在 $s=1$ 处的泰勒展开形如\n\n$$\nL(C,s)=c(s-1)^r+\\text{高阶项},\n$$\n\n其中 $c\\ne 0$，且 $r=\\operatorname{rank}_{\\mathbb{Z}} C(\\mathbb{Q})$。",
+          "title": "Birch–Swinnerton-Dyer 猜想",
+          "value": "这个猜想把有理数域上椭圆曲线的有理点群的秩，与其 L 函数在中心点的消失阶联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bryan Birch",
+          "Peter Swinnerton-Dyer"
+        ],
+        "locator": "Andrew Wiles, official Clay description, pages 1–2. The Taylor expansion conjecture immediately before Remarks on page 2.",
+        "path": "README.md",
+        "prior_credit": "Bryan Birch and Peter Swinnerton-Dyer formulated the conjecture. Andrew Wiles wrote the official Clay description. Wiles cites his work, Taylor and Wiles, and Breuil, Conrad, Diamond and Taylor for the holomorphic continuation over the rational numbers.",
+        "revision": "abb4000435226c6e0793bef01d0bc88b932e3a3a",
+        "sha256": "c5c57c4fe6e68d0cf46e823baefd0d249f8fa867dd666c4b5aeea6c4f714e716"
+      },
+      "state": "preparing",
+      "target_digest": "6b4d6afb421b1be5600da7828539b3be46ae0d1c2675b78160ac4c5a891f8c93"
+    }
+  }
 }
