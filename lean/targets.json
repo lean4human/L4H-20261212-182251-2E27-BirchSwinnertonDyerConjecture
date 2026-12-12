@@ -24,6 +24,30 @@
           "value": "这个猜想把有理数域上椭圆曲线的有理点群的秩，与其 L 函数在中心点的消失阶联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Singular models and primes dividing twice the cubic discriminant are excluded in the relevant definitions. The order equality covers rank zero and all positive ranks and excludes infinite analytic order.",
+        "correspondence": {
+          "conclusion": "At the central point the analytic order equals the finite Mordell–Weil rank, so the leading Taylor coefficient at that degree is nonzero.",
+          "correspondence": "The Lean model, product, continuation and finite analytic order express the two sides of the rank formula for every rational elliptic curve.",
+          "definitions": "The frozen statement uses the cubic discriminant, the affine count at each retained prime, and the product of the inverse local polynomials. It identifies the algebraic rank with the integer-module finrank of the rational point group.",
+          "hypotheses": "The integral short model has nonzero discriminant. The complex function is entire and agrees with the incomplete Euler product throughout its convergence half-plane.",
+          "reviewer": "site-review-AcvqJy3U6a2oMDsPkSOEfYWexFX4ASBEFKBKUMvtCNk",
+          "scope": "The reviewed proposition is the rational rank conjecture stated immediately before the Remarks. The leading coefficient refinement and the extensions to other fields are described in the Remarks.",
+          "source_statement": "Andrew Wiles's official Clay problem description states the exact Taylor order for the incomplete L-series on page 2. Page 1 defines the rank and the local point counts."
+        },
+        "dependencies": "The source fixes the point-count convention and the incomplete product. Modularity, the identity theorem, and the finite generation of rational points justify the correspondence. The frozen Lean source imports Mathlib.",
+        "domains": "The coefficients are integers, the curve and its point group are over the rationals, the finite counts use prime residue fields, and the continuation is a complex function of a complex variable.",
+        "evidence": {
+          "audit_sha256": "242a84dc736ed990bd4ec75f6e1af5556e385c9d13d5b738fe4e9afcaffa86af",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2732cff38183f74d9a22e2ff6d2922402412811274e51b5823410f85d40b09f5"
+        },
+        "nonvacuity": "Integral short models cover every rational elliptic curve, and the known holomorphic continuation supplies a witness for each model. The Euler product is nonzero on its half-plane of convergence.",
+        "preparer": "site-publication-296f9e9b99d146a2e1b957f2fc6c7cc563b7924b",
+        "reviewer": "site-review-AcvqJy3U6a2oMDsPkSOEfYWexFX4ASBEFKBKUMvtCNk",
+        "source_sha256": "c312b19b7e60c988c096819256aff59f9662f5fbc76a06068a5f0a9679d8f545",
+        "target_digest": "6b4d6afb421b1be5600da7828539b3be46ae0d1c2675b78160ac4c5a891f8c93"
+      },
       "source": {
         "authors": [
           "Bryan Birch",
@@ -35,7 +59,7 @@
         "revision": "296f9e9b99d146a2e1b957f2fc6c7cc563b7924b",
         "sha256": "c312b19b7e60c988c096819256aff59f9662f5fbc76a06068a5f0a9679d8f545"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6b4d6afb421b1be5600da7828539b3be46ae0d1c2675b78160ac4c5a891f8c93"
     }
   }
