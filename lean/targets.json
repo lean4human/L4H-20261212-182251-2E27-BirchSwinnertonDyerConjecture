@@ -32,8 +32,8 @@
         "locator": "Andrew Wiles, official Clay description, pages 1–2. The Taylor expansion conjecture immediately before Remarks on page 2.",
         "path": "README.md",
         "prior_credit": "Bryan Birch and Peter Swinnerton-Dyer formulated the conjecture. Andrew Wiles wrote the official Clay description. Wiles cites his work, Taylor and Wiles, and Breuil, Conrad, Diamond and Taylor for the holomorphic continuation over the rational numbers.",
-        "revision": "abb4000435226c6e0793bef01d0bc88b932e3a3a",
-        "sha256": "c5c57c4fe6e68d0cf46e823baefd0d249f8fa867dd666c4b5aeea6c4f714e716"
+        "revision": "296f9e9b99d146a2e1b957f2fc6c7cc563b7924b",
+        "sha256": "c312b19b7e60c988c096819256aff59f9662f5fbc76a06068a5f0a9679d8f545"
       },
       "state": "preparing",
       "target_digest": "6b4d6afb421b1be5600da7828539b3be46ae0d1c2675b78160ac4c5a891f8c93"
