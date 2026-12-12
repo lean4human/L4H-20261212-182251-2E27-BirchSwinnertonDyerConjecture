@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target excludes singular coefficient pairs and permits a zero coefficient whenever the discriminant stays nonzero.",
+      "clause": "rational-curve",
+      "conclusion": "The model in Lean represents the same rational elliptic curve whose group and incomplete L-series occur in the source.",
+      "definitions": "The zero coefficients of the mixed, linear-in-y, and quadratic-in-x terms give the short Weierstrass equation in Wiles's description. Mathlib's Weierstrass discriminant is sixteen times the cubic discriminant used here.",
+      "dependencies": "The model uses Mathlib's rational Weierstrass coefficients. Standard short Weierstrass form in characteristic zero supplies coverage of all rational elliptic curves.",
+      "hypotheses": "The implication from nonzero cubic discriminant imposes exactly nonsingularity over the rationals. A rational short model can be made integral by a rational change of variables that scales x and y by the square and cube of a common denominator.",
+      "nonvacuity": "The pair a equal to minus one and b equal to zero has cubic discriminant four and satisfies the hypothesis.",
+      "quantifiers": "The target ranges over every pair of integers a and b with nonzero cubic discriminant. Every elliptic curve over the rationals admits a short model of this kind.",
+      "scope_and_credit": "This is the integral short model used on page 1 of Andrew Wiles's official Clay description of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subtype excludes two even when the curve has good reduction at two. A prime dividing the discriminant of a chosen nonminimal model is also omitted.",
+      "clause": "retained-primes",
+      "conclusion": "The product uses precisely the index in the page 2 display, including the explicit omission of the prime two.",
+      "definitions": "The subtype compares the integer image of the prime with twice the integer cubic discriminant using divisibility.",
+      "dependencies": "The prime predicate is on natural numbers and the divisor predicate is on integers, which also handles a negative cubic discriminant.",
+      "hypotheses": "For a nonzero discriminant, the omitted set is finite. Each retained prime is odd and the given model has smooth reduction there.",
+      "nonvacuity": "Only finitely many primes divide the nonzero integer twice the discriminant, so the product has infinitely many retained primes.",
+      "quantifiers": "Every retained natural number is prime, and every prime outside the divisors of twice the cubic discriminant is retained.",
+      "scope_and_credit": "Wiles's incomplete product uses the primes retained by this exact equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rational curve with a equal to minus one and b equal to zero has seven affine points modulo five and hence trace minus two. Including the point at infinity gives eight points and the same trace under the projective count convention.",
+      "clause": "affine-point-count",
+      "conclusion": "Nat.card of the subtype is Wiles's affine number N_p. The Euler-factor definition subtracts this count from p after both values have been cast to the complex numbers.",
+      "definitions": "The first and second components are x and y. Casting the integer coefficients into ZMod p reduces them modulo p.",
+      "dependencies": "Mathlib provides ZMod and Nat.card. At a retained prime ZMod p is the field with p elements, and the smooth projective model has exactly one additional point at infinity.",
+      "hypotheses": "The product index supplies primality and excludes the primes of singular reduction of the given model. At each retained prime the residue-pair subtype is finite.",
+      "nonvacuity": "The finite subtype gives an actual count for each retained prime, including when that count exceeds p.",
+      "quantifiers": "For each retained prime the subtype ranges over all ordered residue pairs and counts precisely those satisfying the congruence.",
+      "scope_and_credit": "This uses Wiles's page 1 affine normalization. It agrees at retained primes with the trace computed by Mathlib's local polynomial in the fixed Formal Conjectures dependency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The half-plane uses a strict inequality, as on page 2. The same good-prime quadratic polynomial is nonzero at s equal to one because the two root contributions there have absolute value less than one.",
+      "clause": "euler-factor",
+      "conclusion": "The reciprocal quadratic factor has constant term one, trace term minus a_p times p to the power minus s, and final term p to the power one minus twice s. The following HasProd clause multiplies these factors over the required prime subtype.",
+      "definitions": "The base q is the positive real prime viewed in the complex numbers. Its complex power is therefore the exponential of the exponent times the real logarithm of p.",
+      "dependencies": "Complex.cpow supplies the powers and HasProd expresses convergence of the finite partial products over the prime subtype.",
+      "hypotheses": "The retained prime has good reduction. The two reciprocal roots of the factor polynomial have absolute value the square root of p, so the denominator is nonzero throughout the stated half-plane.",
+      "nonvacuity": "The Hasse bound gives absolute convergence on the half-plane and the factors have no zeros or poles there. The product is consequently nonzero there.",
+      "quantifiers": "The same local-factor formula is applied at each retained prime for every complex s in the convergence half-plane.",
+      "scope_and_credit": "The displayed product reproduces Wiles's incomplete L-series. The fixed upstream Mathlib series also includes local factors at primes omitted here. Over the rationals the finitely many omitted factors are units near one and preserve the vanishing order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The point s equal to one is outside the convergence half-plane and inside the domain of analyticity of the continuation.",
+      "clause": "holomorphic-continuation",
+      "conclusion": "The equality in the target is evaluated on the unique entire function defined by the page 2 construction.",
+      "definitions": "The complex AnalyticAt predicate gives holomorphy. HasProd pins down the value of the continuation on the half-plane by the Euler product.",
+      "dependencies": "The continuation theorem cited by Wiles and the complex identity theorem justify the change of logical form. The Lean proposition uses Mathlib's analyticity and convergence predicates.",
+      "hypotheses": "The continuation predicate is the antecedent of the rank assertion. The source supplies existence for rational elliptic curves, and the identity theorem supplies uniqueness from the nonempty open half-plane.",
+      "nonvacuity": "Modularity supplies the entire continuation, and multiplying the full finite-prime L-series by the polynomials for the omitted factors gives the incomplete continuation. Thus each admitted curve has a witness to the antecedent.",
+      "quantifiers": "For each admitted curve the conclusion applies to every function satisfying the continuation predicate. That predicate imposes analyticity at every complex point and agreement at every point of the convergence half-plane.",
+      "scope_and_credit": "Wiles places the continuation theorem before the conjecture and cites Wiles, Taylor and Wiles, and Breuil, Conrad, Diamond and Taylor. Fixed Formal Conjectures WeakBSD packages a global meromorphic witness in its assertion. The frozen target uses the known entire continuation as a premise for the rational-curve order statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite rational point group gives rank zero. The identity is present even when there are no rational affine points.",
+      "clause": "rational-point-rank",
+      "conclusion": "The natural number on the right side of the order equality is the rank of the free part of C(Q). Torsion contributes zero to that rank.",
+      "definitions": "Mathlib's Point type has the point at infinity as its identity and contains the nonsingular rational affine points. Its additive group gives the integer module used by Module.finrank.",
+      "dependencies": "The ingredients are Mathlib's point group, its integer module structure, and Module.finrank. Fixed Formal Conjectures uses the same finrank expression for E.Point.",
+      "hypotheses": "Nonsingularity makes every rational affine solution an element of the point group. Mordell's finite generation theorem for rational elliptic curves ensures that the natural-valued finrank is the free rank.",
+      "nonvacuity": "Mordell's theorem makes the integer module finite in the sense of finite generation, so finrank here gives the actual rank, including when it vanishes.",
+      "quantifiers": "A rank is evaluated for the rational point group of each admitted curve, including curves of rank zero.",
+      "scope_and_credit": "Wiles states Mordell's decomposition of the rational point group on page 1, giving the interpretation of the rank in the conjecture on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank zero requires a nonzero central value. Positive rank requires a zero of exactly that order. The top value for a locally zero germ differs from every finite rank cast to ENat.",
+      "clause": "exact-order",
+      "conclusion": "The equality gives the full Taylor assertion. Its first nonzero coefficient occurs in degree r, and that coefficient is the value at one of the analytic factor.",
+      "definitions": "analyticOrderAt returns an extended natural number. For an analytic function, equality with the natural number r means that locally the function factors as the r-th power of s minus one times an analytic function whose value at one is nonzero.",
+      "dependencies": "Mathlib's analyticOrderAt_eq_natCast for analytic functions identifies the finite order with the local factorization. The fixed upstream meromorphicOrderAt instead has type WithTop ℤ, and its value on a holomorphic germ is the image of the analytic order.",
+      "hypotheses": "The continuation predicate guarantees analyticity at one, so the fallback value for a nonanalytic function cannot enter the equality.",
+      "nonvacuity": "The Euler product gives a nonzero value in its convergence region. The identity theorem then rules out a locally zero germ at one for its entire continuation.",
+      "quantifiers": "The exact order equality is required for every nonsingular integral short model and its holomorphic continuation.",
+      "scope_and_credit": "This is the formal Clay conjecture immediately before the Remarks on page 2. Remark 1 gives a refined leading coefficient for the series with the omitted Euler factors restored, in terms of the Tate–Shafarevich group, regulator, real period, local factors, and squared torsion size. The fixed upstream StrongBSD declaration gives that separate refinement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2732cff38183f74d9a22e2ff6d2922402412811274e51b5823410f85d40b09f5",
+  "repository": "lean4human/L4H-20261212-182251-2E27-BirchSwinnertonDyerConjecture",
+  "reviewer_operation": "site-review-AcvqJy3U6a2oMDsPkSOEfYWexFX4ASBEFKBKUMvtCNk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The official Clay PDF and its text identify the Taylor-order conjecture immediately before the Remarks on page 2. The frozen English and Chinese statements cover every elliptic curve over the rationals through integral short Weierstrass models and reproduce the affine count, Euler index, local factor, strict convergence half-plane, and exact finite order. The matching administrative content and frozen manuscript render all 42 occurrences of mathematical notation across the two languages in site KaTeX 0.19.1. The order equality is equivalent to the existence of a nonzero Taylor coefficient in the degree of the Mordell–Weil rank with every lower coefficient zero. Wiles records holomorphic continuation as a theorem before stating the conjecture, so the universally quantified continuation premise selects a known unique function. At fixed Formal Conjectures revision 9bc65daced6ad17f08f3fada894af359ce75c38b, Rat.weakBSD specializes NumberField.WeakBSD to elliptic curves over the rationals. It asserts a global meromorphic continuation of Mathlib's full finite-prime L-series together with the same point-group rank equality. Over the rationals, the known holomorphic continuation and uniqueness identify the relevant germs. Passing to Clay's incomplete product multiplies by finitely many local polynomials. A good-prime polynomial has reciprocal roots of absolute value the square root of the prime, a multiplicative-prime polynomial is one plus or minus the local variable, and an additive-prime polynomial is one. Each is nonzero at the local variable equal to the reciprocal of the prime, so omission preserves the order at one, including for good primes omitted by the chosen equation. Mathlib's meromorphic order takes extended integer values, and its agreement with the analytic order on the holomorphic germ makes the finite nonnegative equality the same rank assertion. Clay's first remark restores the omitted factors and predicts the leading coefficient of that series as the Tate–Shafarevich order times the regulator, real period factor and local factors, divided by the squared torsion order. The fixed upstream StrongBSD additionally states finiteness of the Tate–Shafarevich group explicitly. Those refinements belong to the separately identified strong statement. The source and target comparison is a content review for the frozen revision and digest.",
+  "source_digest": "c312b19b7e60c988c096819256aff59f9662f5fbc76a06068a5f0a9679d8f545",
+  "target_id": "proposition"
+}

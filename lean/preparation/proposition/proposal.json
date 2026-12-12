@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C$ be an elliptic curve over $\\mathbb{Q}$, given by a nonsingular Weierstrass equation $y^{2}=x^{3}+ax+b$ with $a,b\\in\\mathbb{Z}$. Write $\\Delta=-4a^{3}-27b^{2}$ for the discriminant of the cubic.",
+      "id": "rational-curve",
+      "lean_fragment": "def clayBSDCubicDiscriminant (a b : ℤ) : ℤ :=\n  -(4 * a ^ 3 + 27 * b ^ 2)\n\ndef clayBSDShortCurve (a b : ℤ) : WeierstrassCurve.Affine ℚ where\n  a₁ := 0\n  a₂ := 0\n  a₃ := 0\n  a₄ := (a : ℚ)\n  a₆ := (b : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each prime $p$ satisfying $p\\nmid 2\\Delta$",
+      "id": "retained-primes",
+      "lean_fragment": "{p : ℕ // p.Prime ∧ ¬ ((p : ℤ) ∣ 2 * clayBSDCubicDiscriminant a b)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $N_p$ be the number of pairs $(x,y)\\in\\mathbb{F}_p^{2}$ satisfying the reduced equation and put $a_p=p-N_p$.",
+      "id": "affine-point-count",
+      "lean_fragment": "noncomputable def clayBSDAffinePointCount (a b : ℤ) (p : ℕ) : ℕ :=\n  Nat.card {xy : ZMod p × ZMod p //\n    xy.2 ^ 2 = xy.1 ^ 3 + (a : ZMod p) * xy.1 + (b : ZMod p)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L(C,s)=\\prod_{p\\nmid 2\\Delta}\\bigl(1-a_p p^{-s}+p^{1-2s}\\bigr)^{-1}.",
+      "id": "euler-factor",
+      "lean_fragment": "  let q : ℂ := (p : ℂ)\n  let ap : ℂ := q - (clayBSDAffinePointCount a b p : ℂ)\n  (1 - ap * Complex.cpow q (-s) + Complex.cpow q (1 - 2 * s))⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use its unique holomorphic continuation to $\\mathbb{C}$, whose existence is known.",
+      "id": "holomorphic-continuation",
+      "lean_fragment": "def clayBSDContinuation (a b : ℤ) (L : ℂ → ℂ) : Prop :=\n  (∀ s : ℂ, AnalyticAt ℂ L s) ∧\n    ∀ s : ℂ, (3 : ℝ) / 2 < s.re →\n      HasProd (fun p : clayBSDPrimes a b => clayBSDEulerFactor a b p.val s) (L s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$r=\\operatorname{rank}_{\\mathbb{Z}} C(\\mathbb{Q})$",
+      "id": "rational-point-rank",
+      "lean_fragment": "Module.finrank ℤ (clayBSDShortCurve a b).Point",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nL(C,s)=c(s-1)^r+\\text{higher-order terms},\n$$\n\nwhere $c\\ne 0$ and $r=\\operatorname{rank}_{\\mathbb{Z}} C(\\mathbb{Q})$.",
+      "id": "exact-order",
+      "lean_fragment": "      analyticOrderAt L 1 = (Module.finrank ℤ (clayBSDShortCurve a b).Point : ENat)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-296f9e9b99d146a2e1b957f2fc6c7cc563b7924b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the rank conjecture for all elliptic curves over the rational numbers using the affine point counts and incomplete L-series specified by Wiles.",
+      "credit": "Bryan Birch and Peter Swinnerton-Dyer formulated the conjecture. Andrew Wiles wrote the official Clay problem description and credits the modularity work establishing the holomorphic continuation.",
+      "motivation": "The conjecture connects the number of independent rational points on an elliptic curve to the behavior of its L-series at the central point.",
+      "statement": "For every elliptic curve $C$ over $\\mathbb{Q}$, the Taylor expansion at $s=1$ of the holomorphic continuation of the incomplete $L$-series has the form\n\n$$\nL(C,s)=c(s-1)^r+\\text{higher-order terms},\n$$\n\nwhere $c\\ne 0$ and $r=\\operatorname{rank}_{\\mathbb{Z}} C(\\mathbb{Q})$.",
+      "title": "Birch–Swinnerton-Dyer Conjecture"
+    },
+    "zh": {
+      "contribution": "这份 Lean 陈述用怀尔斯给出的仿射点计数和不完整 L 级数，表达有理数域上所有椭圆曲线的秩猜想。",
+      "credit": "布莱恩·伯奇与彼得·斯温纳顿-戴尔提出猜想。安德鲁·怀尔斯撰写了克雷数学研究所的官方说明，并引用了确立全纯延拓的模性研究。",
+      "motivation": "这个猜想把椭圆曲线上独立有理点的个数与其 L 级数在中心点的消失阶联系起来。",
+      "statement": "对每条 $\\mathbb{Q}$ 上的椭圆曲线 $C$，其不完整的 $L$ 级数的全纯延拓在 $s=1$ 处的泰勒展开形如\n\n$$\nL(C,s)=c(s-1)^r+\\text{高阶项},\n$$\n\n其中 $c\\ne 0$，且 $r=\\operatorname{rank}_{\\mathbb{Z}} C(\\mathbb{Q})$。",
+      "title": "Birch–Swinnerton-Dyer 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-182251-2E27-BirchSwinnertonDyerConjecture",
+  "review_scope": {
+    "boundary_cases": "Singular models and primes dividing twice the cubic discriminant are excluded in the relevant definitions. The order equality covers rank zero and all positive ranks and excludes infinite analytic order.",
+    "correspondence": {
+      "conclusion": "At the central point the analytic order equals the finite Mordell–Weil rank, so the leading Taylor coefficient at that degree is nonzero.",
+      "correspondence": "The Lean model, product, continuation and finite analytic order express the two sides of the rank formula for every rational elliptic curve.",
+      "definitions": "The frozen statement uses the cubic discriminant, the affine count at each retained prime, and the product of the inverse local polynomials. It identifies the algebraic rank with the integer-module finrank of the rational point group.",
+      "hypotheses": "The integral short model has nonzero discriminant. The complex function is entire and agrees with the incomplete Euler product throughout its convergence half-plane.",
+      "reviewer": "site-review-AcvqJy3U6a2oMDsPkSOEfYWexFX4ASBEFKBKUMvtCNk",
+      "scope": "The reviewed proposition is the rational rank conjecture stated immediately before the Remarks. The leading coefficient refinement and the extensions to other fields are described in the Remarks.",
+      "source_statement": "Andrew Wiles's official Clay problem description states the exact Taylor order for the incomplete L-series on page 2. Page 1 defines the rank and the local point counts."
+    },
+    "dependencies": "The source fixes the point-count convention and the incomplete product. Modularity, the identity theorem, and the finite generation of rational points justify the correspondence. The frozen Lean source imports Mathlib.",
+    "domains": "The coefficients are integers, the curve and its point group are over the rationals, the finite counts use prime residue fields, and the continuation is a complex function of a complex variable.",
+    "nonvacuity": "Integral short models cover every rational elliptic curve, and the known holomorphic continuation supplies a witness for each model. The Euler product is nonzero on its half-plane of convergence.",
+    "preparer": "site-publication-296f9e9b99d146a2e1b957f2fc6c7cc563b7924b",
+    "reviewer": "site-review-AcvqJy3U6a2oMDsPkSOEfYWexFX4ASBEFKBKUMvtCNk",
+    "source_sha256": "c312b19b7e60c988c096819256aff59f9662f5fbc76a06068a5f0a9679d8f545",
+    "target_digest": "6b4d6afb421b1be5600da7828539b3be46ae0d1c2675b78160ac4c5a891f8c93"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bryan Birch",
+      "Peter Swinnerton-Dyer"
+    ],
+    "locator": "Andrew Wiles, official Clay description, pages 1–2. The Taylor expansion conjecture immediately before Remarks on page 2.",
+    "path": "README.md",
+    "prior_credit": "Bryan Birch and Peter Swinnerton-Dyer formulated the conjecture. Andrew Wiles wrote the official Clay description. Wiles cites his work, Taylor and Wiles, and Breuil, Conrad, Diamond and Taylor for the holomorphic continuation over the rational numbers.",
+    "revision": "296f9e9b99d146a2e1b957f2fc6c7cc563b7924b",
+    "sha256": "c312b19b7e60c988c096819256aff59f9662f5fbc76a06068a5f0a9679d8f545"
+  },
+  "source_digest": "c312b19b7e60c988c096819256aff59f9662f5fbc76a06068a5f0a9679d8f545",
+  "sources": {
+    "README.md": {
+      "sha256": "c312b19b7e60c988c096819256aff59f9662f5fbc76a06068a5f0a9679d8f545"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef clayBSDCubicDiscriminant (a b : ℤ) : ℤ :=\n  -(4 * a ^ 3 + 27 * b ^ 2)\n\ndef clayBSDShortCurve (a b : ℤ) : WeierstrassCurve.Affine ℚ where\n  a₁ := 0\n  a₂ := 0\n  a₃ := 0\n  a₄ := (a : ℚ)\n  a₆ := (b : ℚ)\n\ndef clayBSDPrimes (a b : ℤ) :=\n  {p : ℕ // p.Prime ∧ ¬ ((p : ℤ) ∣ 2 * clayBSDCubicDiscriminant a b)}\n\nnoncomputable def clayBSDAffinePointCount (a b : ℤ) (p : ℕ) : ℕ :=\n  Nat.card {xy : ZMod p × ZMod p //\n    xy.2 ^ 2 = xy.1 ^ 3 + (a : ZMod p) * xy.1 + (b : ZMod p)}\n\nnoncomputable def clayBSDEulerFactor (a b : ℤ) (p : ℕ) (s : ℂ) : ℂ :=\n  let q : ℂ := (p : ℂ)\n  let ap : ℂ := q - (clayBSDAffinePointCount a b p : ℂ)\n  (1 - ap * Complex.cpow q (-s) + Complex.cpow q (1 - 2 * s))⁻¹\n\ndef clayBSDContinuation (a b : ℤ) (L : ℂ → ℂ) : Prop :=\n  (∀ s : ℂ, AnalyticAt ℂ L s) ∧\n    ∀ s : ℂ, (3 : ℝ) / 2 < s.re →\n      HasProd (fun p : clayBSDPrimes a b => clayBSDEulerFactor a b p.val s) (L s)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a b : ℤ), clayBSDCubicDiscriminant a b ≠ 0 →\n    ∀ L : ℂ → ℂ, clayBSDContinuation a b L →\n      analyticOrderAt L 1 = (Module.finrank ℤ (clayBSDShortCurve a b).Point : ENat)\n",
+    "state": "preparing",
+    "target_digest": "6b4d6afb421b1be5600da7828539b3be46ae0d1c2675b78160ac4c5a891f8c93"
+  },
+  "target_id": "proposition"
+}
